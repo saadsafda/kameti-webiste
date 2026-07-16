@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Kameti — Modernize Your Savings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="design-system.css"/>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--k-ivory);color:var(--k-ink);font-family:var(--k-font-sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--k-terracotta-d);text-decoration:none}
+a:hover{color:var(--k-terracotta)}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+section{padding:110px 0;position:relative}
+h1,h2,h3{margin:0;font-family:var(--k-font-display);font-weight:400;letter-spacing:-0.01em}
+h2 em,h1 em{font-style:italic;color:var(--k-terracotta)}
+p{margin:0;line-height:1.6;color:var(--k-ink-3)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--k-terracotta-d);background:var(--k-rust-bg);padding:8px 16px;border-radius:999px}
+.eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--k-terracotta)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(251,245,233,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--k-line);transition:box-shadow .3s ease}
+header.scrolled{box-shadow:0 4px 24px rgba(30,20,12,0.1)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 40px;max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--k-font-display);font-size:25px;color:var(--k-ink)}
+.brand svg{animation:spinSlow 24s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.navlinks{display:flex;gap:34px;font-size:15px;font-weight:600}
+.navlinks a{color:var(--k-ink-2);position:relative;padding:4px 0}
+.navlinks a::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--k-terracotta);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.navlinks a:hover{color:var(--k-terracotta-d)}
+.navlinks a:hover::after{transform:scaleX(1)}
+.k-btn-outline{background:transparent;color:var(--k-terracotta-d);border:1.5px solid var(--k-terracotta);padding:14.5px 24px}
+.k-btn-outline:hover{background:var(--k-rust-bg)}
+.k-btn{transition:transform .25s ease,box-shadow .25s ease}
+.k-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(194,84,58,0.3)}
+
+/* hero */
+.hero{padding:90px 0 70px;overflow:visible}
+.hero::before{content:'';position:absolute;top:-30%;right:-15%;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(230,160,60,0.22),transparent 65%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-20%;left:-12%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(194,84,58,0.14),transparent 65%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:68px;line-height:1.02}
+.hero p.sub{margin-top:24px;font-size:19px;max-width:480px}
+.hero .ctas{display:flex;gap:16px;margin-top:38px;align-items:center}
+.hero-stats{display:flex;gap:44px;margin-top:52px}
+.hstat .num{font-family:var(--k-font-display);font-size:34px;color:var(--k-ink)}
+.hstat .num span{color:var(--k-terracotta)}
+.hstat .lbl{font-size:13px;font-weight:600;color:var(--k-ink-4);margin-top:2px}
+.hero-visual{position:relative;display:flex;justify-content:center;perspective:1200px}
+.glow-ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:460px;height:460px;border-radius:50%;border:1.5px dashed rgba(194,84,58,0.3);animation:spinSlow 40s linear infinite}
+.glow-ring::before{content:'';position:absolute;top:14px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--k-saffron)}
+.glow-ring.inner{width:340px;height:340px;animation-direction:reverse;animation-duration:32s;border-color:rgba(230,160,60,0.35)}
+.glow-ring.inner::before{background:var(--k-terracotta)}
+.phone-shell{width:290px;border-radius:44px;background:var(--k-deep);padding:12px;box-shadow:0 40px 80px rgba(58,36,22,0.35);position:relative;z-index:2;transform:rotate(-3deg);animation:phoneIn 1s cubic-bezier(.2,.8,.2,1) both,heroFloat 6s ease-in-out 1s infinite}
+@keyframes heroFloat{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-14px)}}
+@keyframes phoneIn{from{opacity:0;transform:rotate(-8deg) translateY(60px) scale(.92)}to{opacity:1;transform:rotate(-3deg) translateY(0) scale(1)}}
+.phone-shell img{border-radius:34px;width:100%}
+.float-card{position:absolute;background:var(--k-paper);border-radius:var(--k-radius);box-shadow:var(--k-shadow-pop);padding:14px 18px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;z-index:3}
+.float-card.top{top:6%;left:-6%;animation:floatY 4.5s ease-in-out infinite}
+.float-card.bottom{bottom:9%;right:-8%;animation:floatY 4.5s ease-in-out -2.2s infinite}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.float-dot{width:10px;height:10px;border-radius:50%;background:var(--k-paid);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(46,163,110,0.5)}50%{box-shadow:0 0 0 7px rgba(46,163,110,0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.hero .eyebrow{animation:fadeUp .7s ease both}
+.hero h1{animation:fadeUp .7s ease .08s both}
+.hero p.sub{animation:fadeUp .7s ease .16s both}
+.hero .ctas{animation:fadeUp .7s ease .24s both}
+.hero-stats{animation:fadeUp .7s ease .34s both}
+
+/* marquee */
+.marquee{padding:0;border-top:1px solid var(--k-line);border-bottom:1px solid var(--k-line);background:var(--k-cream);overflow:hidden}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marquee 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-item{display:flex;align-items:center;gap:28px;padding:20px 28px 20px 0;font-family:var(--k-font-display);font-size:22px;color:var(--k-ink-2);white-space:nowrap}
+.marquee-item svg{flex-shrink:0}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* reveal system */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal-stagger.in>*{animation:fadeUp .6s cubic-bezier(.2,.7,.2,1) both}
+.reveal-stagger.in>*:nth-child(1){animation-delay:.02s}
+.reveal-stagger.in>*:nth-child(2){animation-delay:.12s}
+.reveal-stagger.in>*:nth-child(3){animation-delay:.22s}
+.reveal-stagger.in>*:nth-child(4){animation-delay:.32s}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:0.9fr 1.1fr;gap:70px;align-items:start}
+.about h2{font-size:46px;margin-top:18px;max-width:430px}
+.about .lead{margin-top:20px;font-size:17px;max-width:440px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.compare-card{border-radius:var(--k-radius-lg);padding:30px;background:var(--k-cream);border:0.5px solid var(--k-line);position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease}
+.compare-card:hover{transform:translateY(-6px);box-shadow:var(--k-shadow-pop)}
+.compare-card.solution{background:linear-gradient(150deg,var(--k-terracotta),var(--k-terracotta-d));color:#FFF8EE}
+.compare-card.solution::after{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;border:20px solid rgba(255,248,238,0.1)}
+.compare-card h3{font-size:19px;font-family:var(--k-font-sans);font-weight:800;margin-bottom:16px}
+.compare-card.solution h3{color:#FFF8EE}
+.compare-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px}
+.compare-card:not(.solution) li{color:var(--k-ink-3)}
+.compare-card.solution li{color:#FCEBDD}
+.compare-card li{display:flex;gap:10px;align-items:flex-start}
+
+/* features */
+.features{background:var(--k-cream)}
+.features::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(230,160,60,0.12),transparent 50%)}
+.section-head{text-align:center;max-width:600px;margin:0 auto 60px;position:relative}
+.section-head h2{font-size:46px;margin-top:18px}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.feat-card{background:var(--k-paper);border-radius:var(--k-radius-lg);padding:34px 26px;box-shadow:var(--k-shadow-card);position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
+.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--k-terracotta),var(--k-saffron));transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.feat-card:hover{transform:translateY(-10px);box-shadow:var(--k-shadow-pop)}
+.feat-card:hover::before{transform:scaleX(1)}
+.feat-icon{width:54px;height:54px;border-radius:16px;background:var(--k-rust-bg);color:var(--k-terracotta-d);display:flex;align-items:center;justify-content:center;margin-bottom:20px;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s}
+.feat-card:hover .feat-icon{transform:scale(1.12) rotate(-6deg);background:var(--k-terracotta);color:#FFF8EE}
+.feat-card h3{font-family:var(--k-font-sans);font-size:18px;font-weight:800;color:var(--k-ink)}
+.feat-card p{margin-top:10px;font-size:14.5px}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:60px;position:relative}
+.steps::before{content:'';position:absolute;top:120px;left:12%;right:12%;border-top:2px dashed rgba(194,84,58,0.35);z-index:0}
+.step{text-align:center;padding:0 12px;position:relative;z-index:1}
+.step-shot{width:190px;margin:0 auto 26px;border-radius:26px;background:var(--k-deep);padding:8px;box-shadow:var(--k-shadow-pop);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.step-shot img{border-radius:20px}
+.step:hover .step-shot{transform:translateY(-8px) rotate(-2deg)}
+.step:nth-child(2):hover .step-shot{transform:translateY(-8px)}
+.step:nth-child(3):hover .step-shot{transform:translateY(-8px) rotate(2deg)}
+.step-num{width:52px;height:52px;border-radius:50%;background:var(--k-terracotta);color:#FFF8EE;font-family:var(--k-font-display);font-size:23px;display:flex;align-items:center;justify-content:center;margin:-52px auto 20px;position:relative;border:4px solid var(--k-ivory);box-shadow:0 8px 20px rgba(194,84,58,0.3)}
+.step h3{font-family:var(--k-font-sans);font-weight:800;font-size:18px;color:var(--k-ink)}
+.step p{margin-top:10px;font-size:14.5px;max-width:260px;margin-left:auto;margin-right:auto}
+
+/* download banner */
+.download-banner{background:var(--k-deep);color:#F6EBD7;border-radius:var(--k-radius-xl);position:relative;overflow:hidden}
+.download-banner .k-jali-bg{position:absolute;inset:0;opacity:0.5}
+.download-banner::after{content:'';position:absolute;top:-60px;left:35%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(230,160,60,0.25),transparent 65%)}
+.download-inner{position:relative;display:grid;grid-template-columns:1.2fr 0.8fr;gap:40px;align-items:center;padding:64px 60px;z-index:1}
+.download-inner h2{color:#FFF8EE;font-size:40px}
+.download-inner p{color:#D9C6AE;margin-top:14px;font-size:16px;max-width:420px}
+.badges{display:flex;gap:14px;margin-top:30px}
+.store-badge{display:flex;align-items:center;gap:10px;background:#1A120C;border:1px solid #4A3324;border-radius:12px;padding:11px 18px;color:#F6EBD7;transition:transform .25s ease,border-color .25s ease}
+.store-badge:hover{transform:translateY(-3px);border-color:var(--k-saffron);color:#F6EBD7}
+.store-badge .glyph{width:22px;height:22px}
+.store-badge .lines{display:flex;flex-direction:column;line-height:1.2}
+.store-badge .lines span:first-child{font-size:10.5px;color:#B59C7C}
+.store-badge .lines span:last-child{font-size:15px;font-weight:700}
+.qr-block{display:flex;align-items:center;gap:20px;justify-self:end;background:rgba(255,255,255,0.06);border-radius:var(--k-radius-lg);padding:24px 28px}
+.qr-code{width:96px;height:96px;border-radius:10px;background:repeating-linear-gradient(90deg,#F6EBD7 0 4px,transparent 4px 8px),repeating-linear-gradient(0deg,#F6EBD7 0 4px,transparent 4px 8px);background-blend-mode:screen;background-color:#2A1B12;flex-shrink:0;transition:transform .3s ease}
+.qr-block:hover .qr-code{transform:scale(1.06) rotate(-2deg)}
+.qr-block .lines{font-size:13.5px;color:#D9C6AE;max-width:150px}
+.qr-block .lines strong{display:block;color:#FFF8EE;font-size:15px;margin-bottom:4px}
+
+/* testimonials */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.testi-card{background:var(--k-paper);border-radius:var(--k-radius-lg);padding:32px;box-shadow:var(--k-shadow-card);position:relative;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
+.testi-card::before{content:'“';position:absolute;top:14px;right:24px;font-family:var(--k-font-display);font-size:74px;line-height:1;color:var(--k-rust-bg)}
+.testi-card:hover{transform:translateY(-8px) rotate(-0.5deg);box-shadow:var(--k-shadow-pop)}
+.testi-card:nth-child(2):hover{transform:translateY(-8px)}
+.testi-card:nth-child(3):hover{transform:translateY(-8px) rotate(0.5deg)}
+.stars{display:flex;gap:3px;color:var(--k-saffron);margin-bottom:16px}
+.testi-card p.quote{color:var(--k-ink-2);font-size:15.5px;line-height:1.65;position:relative}
+.testi-person{display:flex;align-items:center;gap:12px;margin-top:22px}
+.testi-person .name{font-weight:800;font-size:14.5px;color:var(--k-ink)}
+.testi-person .role{font-size:13px;color:var(--k-ink-4)}
+.trust-badge{display:flex;justify-content:center;margin-top:48px}
+.trust-badge-inner{display:flex;align-items:center;gap:10px;background:var(--k-rust-bg);color:var(--k-terracotta-d);font-weight:700;font-size:14.5px;padding:12px 22px;border-radius:999px}
+
+/* footer */
+footer{background:var(--k-deep);color:#D9C6AE;padding:70px 0 30px;position:relative;overflow:hidden}
+footer::before{content:'';position:absolute;bottom:-140px;right:-80px;width:420px;height:420px;border-radius:50%;border:60px solid rgba(255,248,238,0.03)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;position:relative}
+.foot-brand{display:flex;align-items:center;gap:10px;font-family:var(--k-font-display);font-size:22px;color:#FFF8EE;margin-bottom:14px}
+footer p{color:#B59C7C;font-size:14.5px;max-width:280px}
+.foot-col h4{font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:#B59C7C;margin-bottom:16px;font-weight:700}
+.foot-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;font-size:14.5px}
+.foot-col a{color:#D9C6AE;transition:padding-left .25s ease,color .2s}
+.foot-col a:hover{color:#FFF8EE;padding-left:6px}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:60px;padding-top:26px;border-top:1px solid #3A2A1F;font-size:13.5px;color:#8A7358;position:relative}
+.social{display:flex;gap:12px}
+.social a{width:36px;height:36px;border-radius:50%;background:#2A1F18;display:flex;align-items:center;justify-content:center;color:#D9C6AE;transition:transform .25s ease,background .25s ease}
+.social a:hover{background:var(--k-terracotta);color:#FFF8EE;transform:translateY(-3px)}
+.legal{display:flex;gap:22px}
+
+@media (max-width:960px){
+  .wrap{padding:0 24px}
+  .hero .wrap,.about .wrap,.download-inner{grid-template-columns:1fr;gap:40px}
+  .navlinks{display:none}
+  .hero h1{font-size:44px}
+  .hero-stats{gap:28px;flex-wrap:wrap}
+  .feat-grid,.steps,.testi-grid{grid-template-columns:1fr 1fr}
+  .steps::before{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .qr-block{justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand"><svg width="30" height="30" viewBox="0 0 40 40" fill="none"><path d="M20 2 L24 8 L31.07 4.93 L29 12 L37.07 14.93 L31 20 L37.07 25.07 L29 28 L31.07 35.07 L24 32 L20 38 L16 32 L8.93 35.07 L11 28 L2.93 25.07 L9 20 L2.93 14.93 L11 12 L8.93 4.93 L16 8 Z" fill="var(--k-terracotta)" fill-opacity="0.14" stroke="var(--k-terracotta)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5" fill="var(--k-terracotta)"/></svg>Kameti</div>
+    <nav class="navlinks">
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it Works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="navcta"><a href="#download" class="k-btn k-btn-primary">Download App</a></div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Digital Kameti Circles</span>
+      <h1 style="margin-top:24px">Modernize Your <em>Savings</em> with Kameti.</h1>
+      <p class="sub">The smartest, most secure way to create, manage, and track your kameti circles right from your phone.</p>
+      <div class="ctas">
+        <a href="#how" class="k-btn k-btn-primary">Get Started</a>
+        <a href="#download" class="k-btn k-btn-outline">Download the App</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="num"><span data-count="10000">0</span><span>+</span></div><div class="lbl">Active users</div></div>
+        <div class="hstat"><div class="num">Rs. <span data-count="52">0</span><span>M+</span></div><div class="lbl">Saved together</div></div>
+        <div class="hstat"><div class="num"><span data-count="1800">0</span><span>+</span></div><div class="lbl">Circles running</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="glow-ring"></div>
+      <div class="glow-ring inner"></div>
+      <div class="phone-shell"><img src="assets/dashboard.png" alt="Kameti app dashboard showing this month's payout and member status"/></div>
+      <div class="float-card top"><span class="float-dot"></span> Payment received</div>
+      <div class="float-card bottom">Rs. 30,000 <span style="color:var(--k-ink-4);font-weight:500">collected</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-item">Transparent <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="3.5" fill="var(--k-terracotta)"/></svg></div>
+    <div class="marquee-item"><em>Automated</em> <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="3.5" fill="var(--k-saffron)"/></svg></div>
+    <div class="marquee-item">Secure <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="3.5" fill="var(--k-terracotta)"/></svg></div>
+    <div class="marquee-item"><em>Fair payouts</em> <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="3.5" fill="var(--k-saffron)"/></svg></div>
+    <div class="marquee-item">Built on trust <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="3.5" fill="var(--k-terracotta)"/></svg></div>
+    <div class="marquee-item"><em>No more registers</em> <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="3.5" fill="var(--k-saffron)"/></svg></div>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">About Us</span>
+      <h2>Built for a tradition that deserved <em>better tools</em>.</h2>
+      <p class="lead">Kameti circles have run on trust, paper registers, and WhatsApp reminders for generations. Kameti keeps the tradition — and removes the guesswork.</p>
+    </div>
+    <div class="compare reveal reveal-stagger">
+      <div class="compare-card">
+        <h3>The old way</h3>
+        <ul>
+          <li>✕ Manual notebooks and spreadsheets</li>
+          <li>✕ No visibility into who's paid</li>
+          <li>✕ Reminders sent one by one</li>
+          <li>✕ Disputes over payout order</li>
+        </ul>
+      </div>
+      <div class="compare-card solution">
+        <h3>The Kameti way</h3>
+        <ul>
+          <li>✓ Real-time ledger everyone can see</li>
+          <li>✓ Automated payment reminders</li>
+          <li>✓ Transparent, fair payout schedule</li>
+          <li>✓ Secure records, always backed up</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Core Features</span>
+      <h2>Everything a kameti admin <em>needs</em></h2>
+    </div>
+    <div class="feat-grid reveal reveal-stagger">
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 5-3.2 8.2-7 10-3.8-1.8-7-5-7-10V6l7-3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 9.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Secure &amp; Transparent</h3>
+        <p>A real-time ledger every member can see — no more disputes over who paid what.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5.5 17h13l-1.7-2.2V10a5.3 5.3 0 10-10.6 0v4.8L4.5 17h1z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 20a2 2 0 004 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <h3>Automated Reminders</h3>
+        <p>Never miss a payment deadline — Kameti nudges members before every due date.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <h3>Easy Payouts</h3>
+        <p>Clear, fair schedules for who gets paid and when — no manual coordination required.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M10 18.5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <h3>Mobile First</h3>
+        <p>Full control of every circle, right in the palm of your hand — anywhere, anytime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How It Works</span>
+      <h2>Up and running in <em>minutes</em></h2>
+    </div>
+    <div class="steps reveal reveal-stagger">
+      <div class="step">
+        <div class="step-shot"><img src="assets/setup.png" alt="Circle setup screen"/></div>
+        <div class="step-num">1</div>
+        <h3>Create a Circle</h3><p>Set the members, monthly installment, and duration for your kameti in a few taps.</p>
+      </div>
+      <div class="step">
+        <div class="step-shot"><img src="assets/members.png" alt="Members list screen"/></div>
+        <div class="step-num">2</div>
+        <h3>Invite Members</h3><p>Share an invite link or code — members join and see the circle instantly.</p>
+      </div>
+      <div class="step">
+        <div class="step-shot"><img src="assets/dashboard.png" alt="Dashboard tracking screen"/></div>
+        <div class="step-num">3</div>
+        <h3>Track &amp; Manage Funds</h3><p>Watch payments roll in, send reminders, and hand off payouts with full transparency.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="download-banner reveal">
+      <div class="k-jali-bg"></div>
+      <div class="download-inner">
+        <div>
+          <span class="eyebrow" style="background:rgba(230,160,60,0.15);color:var(--k-saffron-l)">Get the App</span>
+          <h2 style="margin-top:20px">Take your kameti with you.</h2>
+          <p>Manage every circle, payment, and payout from your phone. Available for iOS and Android.</p>
+          <div class="badges">
+            <a href="#" class="store-badge"><svg class="glyph" viewBox="0 0 24 24" fill="none"><path d="M16.5 12.4c0-1.7 1-2.6 1-2.6s-1-1.3-2.5-1.3c-1.2 0-1.8.7-2.7.7-.9 0-1.6-.7-2.7-.7-1.4 0-2.9 1.1-3.6 2.6-1 2.1-.3 5.2.9 6.9.6.9 1.3 1.9 2.3 1.9 1 0 1.3-.6 2.4-.6 1.1 0 1.4.6 2.4.6 1 0 1.7-.9 2.3-1.8.4-.6.7-1.1.9-1.7-1.4-.6-2-1.9-2-3z" fill="currentColor"/><path d="M14.3 6.8c.5-.6.9-1.5.8-2.3-.8 0-1.7.5-2.3 1.1-.5.5-.9 1.4-.8 2.2.9.1 1.8-.4 2.3-1z" fill="currentColor"/></svg><span class="lines"><span>Download on the</span><span>App Store</span></span></a>
+            <a href="#" class="store-badge"><svg class="glyph" viewBox="0 0 24 24" fill="none"><path d="M4 3.5v17a1 1 0 001.5.85l14-8.5a1 1 0 000-1.7l-14-8.5A1 1 0 004 3.5z" fill="currentColor"/></svg><span class="lines"><span>Get it on</span><span>Google Play</span></span></a>
+          </div>
+        </div>
+        <div class="qr-block">
+          <div class="qr-code"></div>
+          <div class="lines"><strong>Scan to download</strong>Point your camera at the code to get the Kameti app.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Trusted By Thousands</span>
+      <h2>What our members <em>say</em></h2>
+    </div>
+    <div class="testi-grid reveal reveal-stagger">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Running our family kameti used to mean chasing people on WhatsApp every month. Now everyone just opens the app."</p>
+        <div class="testi-person"><div class="k-avatar">FS</div><div><div class="name">Fatima Sheikh</div><div class="role">Kameti admin, Lahore</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"I always know exactly when my installment is due and when my payout month is coming. No more guessing."</p>
+        <div class="testi-person"><div class="k-avatar amber">AK</div><div><div class="name">Ayesha Khan</div><div class="role">Member, Karachi</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"We manage three office kametis on Kameti now. The transparency has ended every single dispute we used to have."</p>
+        <div class="testi-person"><div class="k-avatar plum">AR</div><div><div class="name">Ali Raza</div><div class="role">Kameti admin, Islamabad</div></div></div>
+      </div>
+    </div>
+    <div class="trust-badge reveal"><div class="trust-badge-inner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 5-3.2 8.2-7 10-3.8-1.8-7-5-7-10V6l7-3z" stroke="currentColor" stroke-width="2"/></svg> Trusted by 10,000+ users</div></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><svg width="26" height="26" viewBox="0 0 40 40" fill="none"><path d="M20 2 L24 8 L31.07 4.93 L29 12 L37.07 14.93 L31 20 L37.07 25.07 L29 28 L31.07 35.07 L24 32 L20 38 L16 32 L8.93 35.07 L11 28 L2.93 25.07 L9 20 L2.93 14.93 L11 12 L8.93 4.93 L16 8 Z" fill="#FFF8EE" fill-opacity="0.14" stroke="#FFF8EE" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5" fill="#FFF8EE"/></svg>Kameti</div>
+        <p>Modernizing kameti savings circles with transparency, automation, and trust.</p>
+      </div>
+      <div class="foot-col"><h4>Quick Links</h4><ul>
+        <li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#features">Features</a></li><li><a href="#how">How it Works</a></li>
+      </ul></div>
+      <div class="foot-col"><h4>Contact</h4><ul>
+        <li>hello@kameti.app</li><li>+92 300 1234567</li><li>Lahore, Pakistan</li>
+      </ul></div>
+      <div class="foot-col"><h4>Legal</h4><ul>
+        <li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 Kameti. All rights reserved.</div>
+      <div class="social">
+        <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 8.5h-2c-.6 0-1 .4-1 1v2h3l-.4 3H12v7h-3v-7H7v-3h2V9c0-2.2 1.4-3.5 3.5-3.5H15v3z" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.7"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10.5v6M8.5 8v.01M12 16.5v-3.7c0-1.1.7-1.8 1.8-1.8 1 0 1.7.7 1.7 1.8v3.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      </div>
+      <div class="legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-service.html">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('scroll',()=>{document.querySelector('header').classList.toggle('scrolled',window.scrollY>8)});
+const mt=document.getElementById('marqueeTrack');mt.innerHTML+=mt.innerHTML;
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+function animateCount(el){const target=+el.dataset.count;const dur=1600;const t0=performance.now();function tick(t){const p=Math.min((t-t0)/dur,1);const v=Math.round(target*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString();if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}
+const cio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){animateCount(e.target);cio.unobserve(e.target)}})},{threshold:0.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+</script>
+</body>
+</html>

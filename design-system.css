@@ -1,0 +1,261 @@
+/* Kameti Mobile — warm & local design tokens
+   Palette: terracotta + saffron on ivory; soft geometry; hint of jali motif. */
+
+:root {
+  /* Warm neutrals */
+  --k-ivory: #FBF5E9;
+  --k-ivory-2: #F4ECDA;
+  --k-cream: #FFFAF1;
+  --k-paper: #FFFFFF;
+  --k-line: #E8DCC4;
+  --k-line-soft: #F1E7D2;
+
+  /* Brand */
+  --k-terracotta: #C2543A;
+  --k-terracotta-d: #A1442E;
+  --k-terracotta-l: #E8A189;
+  --k-saffron: #E0A02E;
+  --k-saffron-d: #B57A18;
+  --k-saffron-l: #F3CE7C;
+  --k-clay: #6B3A22;
+
+  /* Text */
+  --k-ink: #2A1B12;
+  --k-ink-2: #4A3324;
+  --k-ink-3: #7A6450;
+  --k-ink-4: #A8927A;
+
+  /* Status — distinct from brand */
+  --k-paid: #2E8B57;
+  --k-paid-bg: #E7F3EB;
+  --k-due: #C8332D;
+  --k-due-bg: #FBE6E2;
+  --k-pending: #D89028;
+  --k-pending-bg: #FBEFD2;
+
+  /* Accent surfaces */
+  --k-rust-bg: #F2DCCB;
+  --k-deep: #2A1B12;
+
+  --k-radius-sm: 8px;
+  --k-radius: 14px;
+  --k-radius-lg: 22px;
+  --k-radius-xl: 28px;
+
+  --k-shadow-card: 0 1px 0 rgba(255,255,255,0.6) inset, 0 1px 3px rgba(106,58,34,0.06), 0 6px 18px rgba(106,58,34,0.06);
+  --k-shadow-pop: 0 10px 30px rgba(42,27,18,0.18);
+
+  --k-font-display: 'Instrument Serif', 'Source Serif 4', Georgia, serif;
+  --k-font-sans: 'Manrope', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --k-font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+}
+
+.k-dark {
+  --k-ivory: #1A120C;
+  --k-ivory-2: #221811;
+  --k-cream: #221811;
+  --k-paper: #2A1F18;
+  --k-line: #3A2A1F;
+  --k-line-soft: #2F2218;
+
+  --k-ink: #F6EBD7;
+  --k-ink-2: #E4D2B5;
+  --k-ink-3: #B59C7C;
+  --k-ink-4: #816A52;
+
+  --k-rust-bg: #3A2418;
+  --k-paid-bg: #143824;
+  --k-due-bg: #3A1612;
+  --k-pending-bg: #3A2B0F;
+
+  --k-terracotta-l: #E8A189;
+  --k-shadow-card: 0 1px 0 rgba(255,255,255,0.04) inset, 0 6px 18px rgba(0,0,0,0.4);
+}
+
+/* Reset for phone screens */
+.phone-root, .phone-root * {
+  box-sizing: border-box;
+}
+.phone-root {
+  font-family: var(--k-font-sans);
+  color: var(--k-ink);
+  background: var(--k-ivory);
+  width: 100%;
+  height: 100%;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.phone-root[dir="rtl"] {
+  font-family: var(--k-font-urdu);
+}
+.phone-root[dir="rtl"] .num-en {
+  font-family: var(--k-font-sans);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Subtle jali pattern — 8-pointed star tile */
+.k-jali-bg {
+  background-color: var(--k-terracotta);
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.06) 1.5px, transparent 2px),
+    radial-gradient(circle at 0 0, rgba(255,255,255,0.04) 1.5px, transparent 2px),
+    radial-gradient(circle at 100% 100%, rgba(255,255,255,0.04) 1.5px, transparent 2px);
+  background-size: 16px 16px, 16px 16px, 16px 16px;
+}
+
+/* Headline / display */
+.k-display {
+  font-family: var(--k-font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+.phone-root[dir="rtl"] .k-display {
+  font-family: var(--k-font-urdu);
+}
+
+/* Numerals — big formatted PKR amounts */
+.k-num {
+  font-family: var(--k-font-display);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Cards */
+.k-card {
+  background: var(--k-paper);
+  border-radius: var(--k-radius-lg);
+  box-shadow: var(--k-shadow-card);
+}
+
+.k-card-flat {
+  background: var(--k-cream);
+  border-radius: var(--k-radius);
+  border: 0.5px solid var(--k-line);
+}
+
+/* Buttons */
+.k-btn {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  border: 0;
+  border-radius: 999px;
+  padding: 16px 22px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  letter-spacing: -0.005em;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.k-btn-primary {
+  background: var(--k-terracotta);
+  color: #FFF8EE;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset, 0 8px 20px rgba(194,84,58,0.28);
+}
+.k-btn-primary:hover { background: var(--k-terracotta-d); }
+.k-btn-ghost {
+  background: transparent;
+  color: var(--k-ink);
+}
+.k-btn-light {
+  background: var(--k-rust-bg);
+  color: var(--k-terracotta-d);
+}
+
+/* Status dot */
+.k-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.k-dot-paid { background: var(--k-paid); box-shadow: 0 0 0 3px var(--k-paid-bg); }
+.k-dot-due  { background: var(--k-due);  box-shadow: 0 0 0 3px var(--k-due-bg); }
+.k-dot-pending { background: var(--k-pending); box-shadow: 0 0 0 3px var(--k-pending-bg); }
+
+/* Status pill */
+.k-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+.k-pill-paid    { background: var(--k-paid-bg);    color: var(--k-paid); }
+.k-pill-due     { background: var(--k-due-bg);     color: var(--k-due); }
+.k-pill-pending { background: var(--k-pending-bg); color: var(--k-pending-d, #8B5A0F); }
+
+/* Avatars */
+.k-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  flex-shrink: 0;
+  background: var(--k-rust-bg);
+  color: var(--k-terracotta-d);
+}
+.k-avatar.green { background: #DDEFE3; color: #1F6B45; }
+.k-avatar.amber { background: #FAEAC6; color: #8C5E0F; }
+.k-avatar.plum  { background: #E9DDE7; color: #6A3568; }
+.k-avatar.teal  { background: #D6E8E5; color: #245D55; }
+.k-avatar.clay  { background: #F0D8BD; color: #7A4118; }
+
+/* Inputs */
+.k-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--k-ink);
+  padding: 14px 16px;
+  background: var(--k-paper);
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-radius);
+  outline: none;
+}
+.k-input:focus { border-color: var(--k-terracotta); }
+
+/* Divider with little jali diamond */
+.k-divider-star {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--k-ink-4);
+  font-size: 12px;
+}
+.k-divider-star::before,
+.k-divider-star::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--k-line);
+}
+
+/* Subtle scrollbar hidden for screen mocks */
+.phone-root::-webkit-scrollbar { display: none; }
+.phone-root { scrollbar-width: none; }
+
+/* Spinning wheel animation */
+@keyframes wheel-spin {
+  0%   { transform: rotate(0deg); }
+  60%  { transform: rotate(1080deg); }
+  100% { transform: rotate(1234deg); }
+}
+.k-wheel-spinning {
+  animation: wheel-spin 4.5s cubic-bezier(0.16, 0.6, 0.2, 1) forwards;
+}
